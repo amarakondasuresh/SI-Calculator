@@ -1,82 +1,149 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing: border-box;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-body{
-    display: flex;
-    justify-content: center;
-    background-color: rgb(161, 191, 217);
-
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background-color: rgb(161, 191, 217);
 }
 
-.container{
-    margin-top: 260px;
-    text-align: center;
-    background-color: rgb(159, 216, 216);
-    height: 430px;
-    width: 500px;
-    border-radius: 25px;
-    box-shadow: 2px 3px 4px 4px black;
-
-
+/* Main Calculator Container */
+.container {
+  width: 100%;
+  max-width: 550px;
+  min-height: 430px;
+  padding: 20px;
+  text-align: center;
+  background-color: rgb(159, 216, 216);
+  border-radius: 25px;
+  box-shadow: 2px 3px 4px 4px black;
 }
 
-h1{
-    margin-top: 10px;
-    text-decoration: underline;
+/* Heading */
+h1 {
+  margin-top: 10px;
+  text-decoration: underline;
+  font-family: "Poppins", sans-serif;
 }
 
-.input-container{
-    margin-top: 30px;
-
+/* Input Section */
+.input-container {
+  margin-top: 30px;
 }
 
-input{
-    height: 30px;
-    border-radius:5px;
-    border: none;
-    font-size: large;
-    font-weight: bold;
-    background-color: rgb(184, 156, 78);
-    
+/* Labels */
+label {
+  font-size: large;
+  font-family: "Nunito Sans", sans-serif;
 }
 
-#calculate{
-    margin-top: 20px;
-    height: 30px;
-    width:80px;
-    background-color: black;
-    color:white;
-    cursor: pointer;
-    border:none;
-
+/* Input Fields */
+input {
+  display: block;
+  width: 70%;
+  max-width: 300px;
+  height: 35px;
+  margin: 5px auto 15px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: rgb(184, 156, 78);
+  transition: background-color 0.3s ease;
 }
 
-#show_int,#show_total{
-    margin-top:25px;
-    background-color: rgb(238, 238, 144);
-    display: inline-block;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    padding: 5px;
-    margin-left:20px;
-
-
+input:hover,
+input:focus {
+  background-color: white;
 }
 
-label{
-    font-size: large;
-    font-family:sans-serif;
+/* Calculate Button */
+#calculate {
+  margin-top: 5px;
+  height: 35px;
+  width: 100px;
+  background-color: black;
+  color: white;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
 }
 
-input:hover{
-    background-color: white;
+#calculate:hover {
+  background-color: rgb(65, 65, 65);
 }
 
+/* Results */
+#show_int,
+#show_total {
+  display: inline-block;
+  margin-top: 25px;
+  margin-left: 10px;
+  padding: 8px;
+  background-color: rgb(238, 238, 144);
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 16px;
+  border-radius: 5px;
+}
+
+/* Error Message */
 .error-message {
-    font-family: 'Nunito Sans', sans-serif;
-    font-size: 18px;
-    margin-top: 5px;
-    color: red;
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 18px;
+  margin-top: 10px;
+  color: red;
+}
+
+/* Tablet and Mobile Devices */
+@media (max-width: 768px) {
+  .container {
+    max-width: 450px;
+  }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+  }
+
+  .container {
+    width: 100%;
+    min-height: auto;
+    padding: 20px 10px;
+    border-radius: 18px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  label {
+    font-size: 16px;
+  }
+
+  input {
+    width: 85%;
+    font-size: 16px;
+  }
+
+  #show_int,
+  #show_total {
+    margin-left: 5px;
+    margin-right: 5px;
+    font-size: 14px;
+  }
+
+  .error-message {
+    font-size: 16px;
+  }
 }
